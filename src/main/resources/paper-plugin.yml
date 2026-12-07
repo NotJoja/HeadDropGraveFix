@@ -1,0 +1,17 @@
+name: HeadDropGraveFix
+version: '${version}'
+main: de.joja.headdropgravefix.HeadDropGraveFix
+api-version: '26.3'
+description: Puts player heads from HeadDrop into the AxGraves grave instead of dropping them on the ground.
+authors: [NotJoja]
+
+dependencies:
+  server:
+    HeadDrop:
+      load: BEFORE
+      required: true
+      join-classpath: true
+    AxGraves:
+      load: BEFORE
+      required: true
+      join-classpath: true
