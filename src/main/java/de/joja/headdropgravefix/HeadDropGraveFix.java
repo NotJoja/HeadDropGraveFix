@@ -77,7 +77,13 @@ public final class HeadDropGraveFix extends JavaPlugin implements Listener {
             if (deaths.remove(death.victim, death) && !death.pendingHeads.isEmpty() && death.grave != null) {
                 getLogger().warning("Could not find the head of " + death.name + " to put it into their grave.");
             }
-        }, TRACK_TICKS);
+            if (debug && death.grave != null) {
+                List<ItemStack> items = contents(death.grave);
+                long heads = items.stream().filter(i -> i.getType() == Material.PLAYER_HEAD).count();
+                log("Grave of " + death.name + ": " + items.size() + " stacks in " + death.grave.getGui().getSize()
+                        + " slots, " + heads + " player head(s).");
+            }
+        }, TRACK_TICKS + 1);
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
